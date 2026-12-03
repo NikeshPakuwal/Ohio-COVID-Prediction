@@ -94,7 +94,6 @@ def train_and_evaluate(df):
             )
         }
 
-    # Persistence baseline
     baseline_predictions = np.maximum(
         X_test["lag_1"].to_numpy(), 0
     )

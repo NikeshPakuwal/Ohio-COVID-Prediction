@@ -11,7 +11,7 @@ def analyze_data(df):
     print("Average daily cases:", round(df["cases"].mean(), 2))
     print("Maximum daily cases:", df["cases"].max())
 
-    # Daily case visualization
+    # everyday case visualization
     plt.figure(figsize=(12, 5))
 
     plt.plot(
@@ -32,7 +32,7 @@ def analyze_data(df):
     )
     plt.close()
 
-    # Seven-day moving average
+    # 7 day moving average
     df["7_day_average"] = (
         df["cases"].rolling(window=7).mean()
     )

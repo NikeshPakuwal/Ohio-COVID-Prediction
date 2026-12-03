@@ -7,20 +7,20 @@ def load_and_clean_data(
     cases_column,
     cumulative=False
 ):
-    # Load original dataset
+    # original dataset
     df = pd.read_csv(file_path)
 
-    # Select required columns
+    # required columns
     df = df[["date", "num_cases"]].copy()
     df = df.rename(columns={
         "date": "Date",
         "num_cases": "Cases"
     })
 
-    # Rename columns
+    # columns rename
     df.columns = ["date", "cases"]
 
-    # Convert data types
+    # data types conversion
     df["date"] = pd.to_datetime(
         df["date"], errors="coerce"
     )
@@ -29,23 +29,18 @@ def load_and_clean_data(
         df["cases"], errors="coerce"
     )
 
-    # Remove invalid records
+    # remove invalid records
     df = df.dropna()
 
-    # Sort records by date
+    # sort records by date
     df = df.sort_values("date")
 
-    # Combine records from the same date
+    # combine records from the same date
     df = df.groupby("date", as_index=False)["cases"].sum()
 
     if cumulative:
-        # Convert cumulative cases to daily cases
         df["cases"] = df["cases"].diff()
         df = df.dropna()
-
-        # Negative differences may represent reporting corrections.
-        # Preserve and document these rather than silently
-        # treating them as ordinary daily counts.
 
     df["cases"] = df["cases"].clip(lower=0)
 
